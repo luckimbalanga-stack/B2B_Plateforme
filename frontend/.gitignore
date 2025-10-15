@@ -1,0 +1,10 @@
+# Ignorer les dépendances Node
+node_modules/
+frontend/node_modules/
+frontend/node_modules/.cache/
+
+# Ignorer les fichiers temporaires
+*.log
+*.tmp
+*.pack
+*.zip

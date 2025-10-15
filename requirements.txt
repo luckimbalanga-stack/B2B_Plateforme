@@ -1,0 +1,15 @@
+Django==4.2.7
+djangorestframework==3.14.0
+django-cors-headers==4.3.1
+drf-spectacular==0.26.5
+pysnmp==4.4.12
+pyasn1==0.5.1
+celery==5.3.4
+redis==5.0.1
+python-decouple==3.8
+psutil==5.9.6
+matplotlib>=3.8.0
+pandas>=2.1.0
+numpy>=1.26.0
+setuptools>=65.0.0
+wheel>=0.38.0
