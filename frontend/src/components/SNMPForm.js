@@ -117,6 +117,16 @@ const SNMPForm = ({ form, snmpVersion }) => {
     <div>
       {snmpVersion === 'v1' || snmpVersion === 'v2c' ? renderSNMPv1v2cFields() : null}
       {snmpVersion === 'v3' ? renderSNMPv3Fields() : null}
+      {!snmpVersion && (
+        <Card title="Configuration SNMP" size="small" style={{ marginTop: 16 }}>
+          <Alert
+            message="Sélectionnez une version SNMP"
+            description="Veuillez d'abord sélectionner une version SNMP pour configurer les paramètres d'authentification."
+            type="info"
+            showIcon
+          />
+        </Card>
+      )}
     </div>
   );
 };

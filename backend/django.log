@@ -1,0 +1,4 @@
+Watching for file changes with StatReloader
+/workspace/backend/monitoring/snmp_client.py:13: UserWarning: pysnmp n'est pas compatible avec Python 3.12+. Utilisation d'un client SNMP simplifié.
+  warnings.warn("pysnmp n'est pas compatible avec Python 3.12+. Utilisation d'un client SNMP simplifié.")
+Error: That port is already in use.

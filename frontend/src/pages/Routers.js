@@ -94,11 +94,45 @@ const Routers = () => {
 
   const handleSubmit = async (values) => {
     try {
+      // Validation côté frontend
+      if (!values.snmp_version) {
+        message.error('Veuillez sélectionner une version SNMP');
+        return;
+      }
+      
+      if (values.snmp_version === 'v3') {
+        if (!values.username || !values.auth_protocol || !values.auth_password) {
+          message.error('Veuillez remplir tous les champs requis pour SNMP v3');
+          return;
+        }
+      } else if (values.snmp_version === 'v1' || values.snmp_version === 'v2c') {
+        if (!values.community) {
+          message.error('Veuillez saisir le community string pour SNMP v1/v2c');
+          return;
+        }
+      }
+      
+      // Nettoyer les données avant envoi
+      const cleanedValues = { ...values };
+      
+      // Supprimer les champs vides pour éviter les erreurs de validation
+      if (cleanedValues.snmp_version === 'v1' || cleanedValues.snmp_version === 'v2c') {
+        // Pour v1/v2c, supprimer les champs v3
+        delete cleanedValues.username;
+        delete cleanedValues.auth_protocol;
+        delete cleanedValues.auth_password;
+        delete cleanedValues.priv_protocol;
+        delete cleanedValues.priv_password;
+      } else if (cleanedValues.snmp_version === 'v3') {
+        // Pour v3, supprimer le champ community
+        delete cleanedValues.community;
+      }
+      
       if (selectedRouter) {
-        await routerService.update(selectedRouter.id, values);
+        await routerService.update(selectedRouter.id, cleanedValues);
         message.success('Routeur mis à jour avec succès');
       } else {
-        const response = await routerService.create(values);
+        const response = await routerService.create(cleanedValues);
         const newRouter = response.data;
         
         message.success('Routeur créé avec succès. Découverte des interfaces en cours...');
